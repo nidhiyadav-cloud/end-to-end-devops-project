@@ -1,0 +1,7 @@
+services:
+  web:
+    image: nidjz2307/devops-app:v1
+    container_name: devops-web
+    ports:
+      - "8081:80"
+    restart: unless-stopped
