@@ -1,0 +1,18 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Temporary files
+*.swp
