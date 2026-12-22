@@ -46,9 +46,20 @@ pipeline {
     }
 
     post {
-        always {
-            sh 'docker rm -f devops-test || true'
-            sh 'docker logout || true'
-        }
-    }
+      always {
+         sh 'docker rm -f devops-test || true'
+         sh 'docker logout || true'
+     }
+
+     success {
+        emailext to: '$DEFAULT_RECIPIENTS',
+                 subject: 'Build Successful',
+                 body: 'Pipeline completed successfully.'
+     }
+
+     failure {
+        emailext to: '$DEFAULT_RECIPIENTS',
+                 subject: 'Build Failed',
+                 body: 'Please check the console output.'
+     }
 }
