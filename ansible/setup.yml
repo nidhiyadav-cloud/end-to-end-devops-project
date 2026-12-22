@@ -1,0 +1,19 @@
+- name: Configure DevOps Server
+  hosts: devops_servers
+  become: yes
+
+  tasks:
+    - name: Install required packages
+      apt:
+        name:
+          - git
+          - curl
+          - docker.io
+        state: present
+        update_cache: yes
+
+    - name: Start and enable Docker
+      service:
+        name: docker
+        state: started
+        enabled: yes
