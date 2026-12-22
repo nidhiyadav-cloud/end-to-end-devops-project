@@ -17,7 +17,7 @@ pipeline {
                 sh 'docker run -d --name devops-test -p 8082:80 $IMAGE'
                 sh 'sleep 5'
                 sh 'curl -f http://localhost:8082'
-                
+                sh 'echo tested' 
             }
         }
 
