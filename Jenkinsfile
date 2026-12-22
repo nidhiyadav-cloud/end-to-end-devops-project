@@ -63,4 +63,5 @@ pipeline {
                  subject: 'Build Failed',
                  body: 'Please check the console output.'
       }
+   }
 }
