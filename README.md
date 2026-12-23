@@ -175,7 +175,7 @@ Docker Hub authentication is managed through Jenkins Credentials.
 ### 7. Shell Scripting and Cron
 
 - Developed a Bash script for automated server health checks.
-- Monitored CPU uptime, memory, disk usage, and service status.
+- Monitored system uptime, memory, disk usage, and service status.
 - Checked Kubernetes application availability.
 - Scheduled health checks every five minutes using Cron.
 - Recorded health check results in a local log file.
