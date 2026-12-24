@@ -52,30 +52,33 @@ It demonstrates the complete application delivery lifecycle, from source code ch
 
 ```mermaid
 flowchart TD
-    DEV["Developer"] -->|Git Push| GIT["GitHub Repository"]
+    DEV["Developer"] -->|Git Push| GIT["GitHub<br/>Repository"]
     GIT -->|Poll SCM and Checkout| JEN
-
-    HUB["Docker Hub Registry"]
+    HUB["Docker Hub<br/>Registry"]
 
     subgraph VM["Ubuntu Server - VMware"]
-        JEN["Jenkins CI/CD Pipeline"]
+        JEN["Jenkins<br/>CI/CD Pipeline"]
         BUILD["Docker Build"]
-        TEST["Container Smoke Test"]
-        DEP["Kubernetes Deployment"]
-        POD["NGINX Application Pods"]
-        SVC["NodePort Service"]
-        ANS["Ansible Server Configuration"]
-        TF["Terraform Local Docker Infrastructure"]
-        CRON["Bash and Cron Health Checks"]
-        HOST["Ubuntu Host Metrics"]
+        TEST["Container<br/>Smoke Test"]
+        PUSH["Docker Image<br/>Push"]
+        DEP["Kubernetes<br/>Deployment"]
+        POD["NGINX<br/>Application Pods"]
+        SVC["NodePort<br/>Service"]
+        VERIFY["Rollout<br/>Verification"]
+        ANS["Ansible<br/>Configuration"]
+        TF["Terraform<br/>Local Docker<br/>Infrastructure"]
+        CRON["Bash and Cron<br/>Health Checks"]
+        HOST["Ubuntu Host<br/>Metrics"]
         NE["Node Exporter"]
         PROM["Prometheus"]
-        GRAF["Grafana Dashboard and Alerting"]
+        GRAF["Grafana Dashboard<br/>and Alerting"]
 
         JEN --> BUILD
         BUILD --> TEST
-        JEN -->|Update Deployment Image| DEP
+        TEST --> PUSH
+        PUSH -->|After Successful Push| DEP
         DEP --> POD
+        DEP --> VERIFY
         SVC --> POD
         ANS -->|Configure Server| HOST
         CRON -->|Check Application| SVC
@@ -85,23 +88,23 @@ flowchart TD
         PROM -->|Data Source| GRAF
     end
 
-    TEST -->|Push Tested Image| HUB
-    HUB -->|Pull Container Image| POD
+    PUSH -->|Push Tested Image| HUB
+    HUB -->|Pull Image| POD
     USER["User / Browser"] -->|Port Forwarding| SVC
-    JEN -->|Build Status| EMAIL["Email Notifications"]
+    JEN -->|Build Status| EMAIL["Email<br/>Notifications"]
     GRAF -->|CPU Alert| EMAIL
 
-    classDef source fill:#24292f,color:#ffffff,stroke:#57606a
-    classDef ci fill:#D24939,color:#ffffff,stroke:#D24939
-    classDef docker fill:#2496ED,color:#ffffff,stroke:#2496ED
-    classDef k8s fill:#326CE5,color:#ffffff,stroke:#326CE5
-    classDef automation fill:#844FBA,color:#ffffff,stroke:#844FBA
-    classDef monitoring fill:#E6522C,color:#ffffff,stroke:#E6522C
+    classDef source fill:#334155,color:#ffffff,stroke:#94a3b8
+    classDef cicd fill:#c2410c,color:#ffffff,stroke:#fb923c
+    classDef docker fill:#0369a1,color:#ffffff,stroke:#38bdf8
+    classDef k8s fill:#1d4ed8,color:#ffffff,stroke:#60a5fa
+    classDef automation fill:#7e22ce,color:#ffffff,stroke:#c084fc
+    classDef monitoring fill:#047857,color:#ffffff,stroke:#34d399
 
-    class GIT source
-    class JEN ci
-    class BUILD,TEST,HUB docker
-    class DEP,POD,SVC k8s
+    class DEV,GIT,USER,HOST,EMAIL source
+    class JEN cicd
+    class BUILD,TEST,PUSH,HUB docker
+    class DEP,POD,SVC,VERIFY k8s
     class ANS,TF,CRON automation
     class NE,PROM,GRAF monitoring
 ```
